@@ -985,6 +985,51 @@ function sanitize(s) {
   o.spells = sanitizeSpells(o.spells);
   if (!LANDS.includes(o.land)) o.land = "temperate";
   dropIllegalFeats(o);
+  const raw = s && typeof s === "object" && !Array.isArray(s) ? s : {};
+  fixGear(o, !(typeof raw.armor === "string" && ARMOR[raw.armor]), typeof raw.shield !== "boolean");
+  return o;
+}
+// ---------- starting gear (B8) ----------
+// 2024 starting armor per class (option A kit); heavy armor only when Str is high enough, else the kit's lighter option.
+const START_GEAR = {Barbarian:["none", false], Bard:["leather", false], Cleric:["chainshirt", true], Druid:["leather", true],
+  Fighter:["chain", false, "studded"], Monk:["none", false], Paladin:["chain", true, "chainshirt"], Ranger:["studded", false],
+  Rogue:["leather", false], Sorcerer:["none", false], Warlock:["leather", false], Wizard:["none", false]};
+// THE armor/shield training rule, used by compute() and by the gear defaults/sanitize (B8 review fix).
+// Starting class: its full armor list. Each multiclass: 2024 multiclass proficiencies (MC_PROF).
+// Every class entry's Divine Order / Primal Order (Protector = Heavy, Warden = Medium).
+// Plus any feat or people hook that declares armor:[...] in FEAT_MECH / PEOPLE_MECH (none in the current books).
+function armorProfOf(o) {
+  const p = new Set();
+  try {
+    const c = CLASSES[o.cls]; (c ? c.armor : []).forEach(a => p.add(a));
+    const entries = [{cls:o.cls, order:o.order}];
+    for (const m of Array.isArray(o.multi) ? o.multi : []) if (m && CLASSES[m.cls]) { ((MC_PROF[m.cls] || {}).armor || []).forEach(a => p.add(a)); entries.push({cls:m.cls, order:m.order || ""}); }
+    for (const e of entries) { const ord = orderOf(e); if (ord === "Protector") p.add("heavy"); if (ord === "Warden") p.add("medium"); }
+    const featIds = [o.swapOrigin ? o.originFeat : null, o.people === "humans" ? o.humanFeat : null,
+      ...Object.values(o.asi && typeof o.asi === "object" ? o.asi : {}).map(v => v && v.kind === "feat" ? v.feat : null)].filter(Boolean);
+    const fm = typeof FEAT_MECH === "object" ? FEAT_MECH : {}, pmh = typeof PEOPLE_MECH === "object" ? PEOPLE_MECH : {};
+    for (const id of featIds) ((fm[id] || {}).armor || []).forEach(a => p.add(a));
+    ((pmh[o.people] || {}).armor || []).forEach(a => p.add(a));
+  } catch (_) {}
+  return p;
+}
+function startGear(o) {
+  const g = START_GEAR[o.cls] || ["none", false], prof = armorProfOf(o);
+  const str = (o.base && +o.base.str || 8) + (o.bgPlus2 === "str" ? 2 : o.bgPlus1 === "str" ? 1 : 0);
+  let armor = g[0];
+  if (ARMOR[armor].str && str < ARMOR[armor].str && g[2]) armor = g[2];
+  if (ARMOR[armor].cat !== "none" && !prof.has(ARMOR[armor].cat)) armor = "none";
+  // B9: Feathered Wings (CH 10) don't work in Medium or Heavy armor, so winged peoples default to the best Light armor.
+  if ((PEOPLE_MECH[o.people] || {}).flight && ["medium", "heavy"].includes(ARMOR[armor].cat)) armor = prof.has("light") ? "studded" : "none";
+  return {armor, shield: g[1] && prof.has("shield")};
+}
+// Replace missing or untrained gear with the class's sensible default. Never throws.
+function fixGear(o, armorMissing, shieldMissing) {
+  try {
+    const prof = armorProfOf(o), sg = startGear(o), cat = (ARMOR[o.armor] || ARMOR.none).cat;
+    if (armorMissing || !ARMOR[o.armor] || (cat !== "none" && !prof.has(cat))) o.armor = sg.armor;
+    if (shieldMissing) o.shield = sg.shield; else if (o.shield && !prof.has("shield")) o.shield = false;
+  } catch (_) { o.armor = "none"; o.shield = false; }
   return o;
 }
 // People-specific Eldranor feats are only for that people (B7). Never throws.
@@ -1067,13 +1112,11 @@ function compute() {
   const slots = featSlots();
   const orders = CL.map(orderOf), order = orders[0];
   // weapons & armor training
-  const profArmor = new Set(c.armor);
+  const profArmor = armorProfOf(S);
   let weapons = c.weapons;
   let needMartial = orders.includes("Protector") || orders.includes("Warden");
   const mcTools = [];
-  for (const e of CL.slice(1)) { const g = MC_PROF[e.cls]; (g.armor || []).forEach(a => profArmor.add(a)); if (g.martial) needMartial = true; if (g.tool) mcTools.push(`${g.tool} (${e.cls})`); }
-  if (orders.includes("Protector")) profArmor.add("heavy");
-  if (orders.includes("Warden")) profArmor.add("medium");
+  for (const e of CL.slice(1)) { const g = MC_PROF[e.cls]; if (g.martial) needMartial = true; if (g.tool) mcTools.push(`${g.tool} (${e.cls})`); }
   if (needMartial && !/Martial weapons(,|$)/.test(weapons)) weapons += ", Martial weapons";
   // multiclass sanity
   if (L > 20) warn.push(`Total level is ${L}; the maximum is 20.`);
@@ -1467,31 +1510,29 @@ function renderSheet(D) {
 }
 
 // ---------- events ----------
-function fixArmorFor(cls) {
-  const ac = CLASSES[cls].armor;
-  if (!ac.includes(ARMOR[S.armor].cat) && S.armor !== "none") S.armor = ac.includes("heavy") ? "chain" : ac.includes("medium") ? "scale" : ac.includes("light") ? "leather" : "none";
-  if (!ac.includes("shield")) S.shield = false;
-}
 const dropKeys = pred => { S.asi = Object.fromEntries(Object.entries(S.asi).filter(([k]) => !pred(k))); };
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.k === "bgPlus1" && t.value === S.bgPlus2) { S.bgPlus2 = S.bgPlus1; S.bgPlus1 = t.value; }
   else if (t.dataset.k === "bgPlus2" && t.value === S.bgPlus1) { S.bgPlus1 = S.bgPlus2; S.bgPlus2 = t.value; }
   else if (t.dataset.k) S[t.dataset.k] = t.type === "checkbox" ? t.checked : t.value;
-  else if (t.id === "people") { S.people = PEOPLE[t.value] ? t.value : S.people; S.choices = Object.fromEntries(Object.entries(S.choices).filter(([k]) => !/^p\d/.test(k))); dropIllegalFeats(S); }
+  else if (t.id === "people") { const kitP = startGear(S), d0P = DEFAULT(), untouchedP = (S.armor === kitP.armor && S.shield === kitP.shield) || (S.cls === d0P.cls && S.armor === d0P.armor && S.shield === d0P.shield);
+    S.people = PEOPLE[t.value] ? t.value : S.people; fixGear(S, untouchedP, untouchedP); S.choices = Object.fromEntries(Object.entries(S.choices).filter(([k]) => !/^p\d/.test(k))); dropIllegalFeats(S); }
   else if (t.id === "cls") {
-    S.cls = t.value; S.sub = ""; S.order = ""; if (FEAT[S.style] && FEAT[S.style].only) S.style = "defense";
+    const kit = startGear(S), d0 = DEFAULT(), untouched = (S.armor === kit.armor && S.shield === kit.shield) || (S.armor === d0.armor && S.shield === d0.shield);
+    S.cls = CLASSES[t.value] ? t.value : S.cls; S.sub = ""; S.order = ""; if (FEAT[S.style] && FEAT[S.style].only) S.style = "defense";
     S.classSkills = []; S.expertise = []; dropKeys(k => /^\d+$/.test(k));
-    S.multi = (S.multi || []).filter(m => m.cls !== S.cls); fixArmorFor(S.cls);
+    S.multi = (S.multi || []).filter(m => m.cls !== S.cls); fixGear(S, untouched, untouched);
     S.level = Math.min(S.level, 20 - (totalLevel() - S.level));
   }
   else if (t.id === "level") S.level = +t.value;
-  else if (t.id === "order") S.order = t.value;
+  else if (t.id === "order") { S.order = t.value; fixGear(S, false, false); }
   else if (t.id === "sub") S.sub = t.value;
   else if (t.dataset.mc !== undefined) {
     const m = S.multi[+t.dataset.mc], f = t.dataset.f; if (!m) return;
     if (f === "cls") { const old = m.cls; dropKeys(k => k.startsWith(old + "-")); delete S["style_" + old]; delete S["style2_" + old]; delete S.choices["mc-" + old]; m.cls = t.value; m.sub = ""; m.order = ""; }
     else if (f === "level") m.level = +t.value; else m[f] = t.value;
+    fixGear(S, false, false);
   }
   else if (t.id === "bg") S.bg = t.value;
   else if (t.id === "bgMode") S.bgMode = t.value;
@@ -1515,12 +1556,12 @@ function addClass() {
   if (totalLevel() >= 20) return toast("Already level 20.");
   const used = new Set(classList().map(e => e.cls));
   const cls = Object.keys(CLASSES).find(k => !used.has(k));
-  S.multi = [...(S.multi || []), {cls, level:1, sub:"", order:""}]; render();
+  S.multi = [...(S.multi || []), {cls, level:1, sub:"", order:""}]; fixGear(S, false, false); render();
 }
 function removeClass(j) {
   const m = S.multi[j]; if (!m) return;
   dropKeys(k => k.startsWith(m.cls + "-")); delete S["style_" + m.cls]; delete S["style2_" + m.cls]; delete S.choices["mc-" + m.cls];
-  S.multi = S.multi.filter((_, i) => i !== j); render();
+  S.multi = S.multi.filter((_, i) => i !== j); fixGear(S, false, false); render();
 }
 document.addEventListener("click", e => {
   const t = e.target;
