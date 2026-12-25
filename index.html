@@ -947,7 +947,7 @@ const DEFAULT = () => ({v:1, name:"", player:"", people:"humans", cls:"Fighter",
   bg:"Soldier", bgMode:"21", bgPlus2:"str", bgPlus1:"con", swapOrigin:false, originFeat:"alert", humanFeat:"skilled",
   method:"pointbuy", base:{str:15,dex:13,con:14,int:8,wis:12,cha:10},
   classSkills:[], choices:{}, expertise:[], asi:{}, style:"defense", style2:"archery",
-  armor:"chain", shield:true, notes:""});
+  armor:"chain", shield:true, gearPicked:false, notes:""});
 let S = null;
 
 // Clean any saved or shared build so an old/foreign value can never crash the page
@@ -986,6 +986,8 @@ function sanitize(s) {
   if (!LANDS.includes(o.land)) o.land = "temperate";
   dropIllegalFeats(o);
   const raw = s && typeof s === "object" && !Array.isArray(s) ? s : {};
+  // G2a: gearPicked = the player chose armor/shield themselves. Old saves/links without it: removed (legacy kit comparison).
+  if (typeof raw.gearPicked === "boolean") o.gearPicked = raw.gearPicked; else delete o.gearPicked;
   fixGear(o, !(typeof raw.armor === "string" && ARMOR[raw.armor]), typeof raw.shield !== "boolean");
   return o;
 }
@@ -1022,6 +1024,14 @@ function startGear(o) {
   // B9: Feathered Wings (CH 10) don't work in Medium or Heavy armor, so winged peoples default to the best Light armor.
   if ((PEOPLE_MECH[o.people] || {}).flight && ["medium", "heavy"].includes(ARMOR[armor].cat)) armor = prof.has("light") ? "studded" : "none";
   return {armor, shield: g[1] && prof.has("shield")};
+}
+// Is the gear still the builder's default kit (so a class/people change may swap it)? G2a: the saved flag wins.
+// Without the flag (old saves/links) keep the v3.4 comparison: class change matched the new-character kit for any class.
+function gearUntouched(o, anyClass) {
+  if (o.gearPicked === true) return false;
+  if (o.gearPicked === false) return true;
+  const kit = startGear(o), d0 = DEFAULT();
+  return (o.armor === kit.armor && o.shield === kit.shield) || ((anyClass || o.cls === d0.cls) && o.armor === d0.armor && o.shield === d0.shield);
 }
 // Replace missing or untrained gear with the class's sensible default. Never throws.
 function fixGear(o, armorMissing, shieldMissing) {
@@ -1516,10 +1526,10 @@ document.addEventListener("change", e => {
   if (t.dataset.k === "bgPlus1" && t.value === S.bgPlus2) { S.bgPlus2 = S.bgPlus1; S.bgPlus1 = t.value; }
   else if (t.dataset.k === "bgPlus2" && t.value === S.bgPlus1) { S.bgPlus1 = S.bgPlus2; S.bgPlus2 = t.value; }
   else if (t.dataset.k) S[t.dataset.k] = t.type === "checkbox" ? t.checked : t.value;
-  else if (t.id === "people") { const kitP = startGear(S), d0P = DEFAULT(), untouchedP = (S.armor === kitP.armor && S.shield === kitP.shield) || (S.cls === d0P.cls && S.armor === d0P.armor && S.shield === d0P.shield);
+  else if (t.id === "people") { const untouchedP = gearUntouched(S);
     S.people = PEOPLE[t.value] ? t.value : S.people; fixGear(S, untouchedP, untouchedP); S.choices = Object.fromEntries(Object.entries(S.choices).filter(([k]) => !/^p\d/.test(k))); dropIllegalFeats(S); }
   else if (t.id === "cls") {
-    const kit = startGear(S), d0 = DEFAULT(), untouched = (S.armor === kit.armor && S.shield === kit.shield) || (S.armor === d0.armor && S.shield === d0.shield);
+    const untouched = gearUntouched(S, true);
     S.cls = CLASSES[t.value] ? t.value : S.cls; S.sub = ""; S.order = ""; if (FEAT[S.style] && FEAT[S.style].only) S.style = "defense";
     S.classSkills = []; S.expertise = []; dropKeys(k => /^\d+$/.test(k));
     S.multi = (S.multi || []).filter(m => m.cls !== S.cls); fixGear(S, untouched, untouched);
@@ -1545,8 +1555,8 @@ document.addEventListener("change", e => {
   else if (t.dataset.exp) { const sk = t.dataset.exp; S.expertise = t.checked ? [...S.expertise, sk] : S.expertise.filter(x => x !== sk); }
   else if (t.dataset.choice) S.choices[t.dataset.choice] = t.value;
   else if (t.dataset.asi) { const l = t.dataset.asi; S.asi[l] = {kind: /(^|-)19$/.test(l) ? "epic" : "asi", ...(S.asi[l] || {}), [t.dataset.f]: t.value}; }
-  else if (t.id === "armor") S.armor = t.value;
-  else if (t.id === "shield") S.shield = t.checked;
+  else if (t.id === "armor") { S.armor = ARMOR[t.value] ? t.value : S.armor; S.gearPicked = true; }
+  else if (t.id === "shield") { S.shield = !!t.checked; S.gearPicked = true; }
   else if (t.dataset.sp) toggleSpell(t.dataset.sp, t.checked);
   else if (t.dataset.land) S.land = LANDS.includes(t.value) ? t.value : "temperate";
   else return;
