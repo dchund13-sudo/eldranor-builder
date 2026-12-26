@@ -1997,13 +1997,18 @@ function compute() {
     chosenExp.push(sk); exp[sk] = `${expName} Expertise`;
   }
   if (chosenExp.length < expN) warn.push(`Choose ${expN - chosenExp.length} more Expertise skill${expN - chosenExp.length > 1 ? "s" : ""} (${expName}).`);
-  const orderSkills = new Set([...(orders.includes("Thaumaturge") ? ["Arcana","Religion"] : []), ...(orders.includes("Magician") ? ["Arcana","Nature"] : [])]);
+  // B14: Thaumaturge (Cleric) and Magician (Druid) are different features, so both add Wis (min +1) to Arcana
+  // (2024 rules: no stacking limit between different features). Each feature applies once; never deduped across features.
+  const ORDER_SKILL = {Thaumaturge:["Arcana", "Religion"], Magician:["Arcana", "Nature"]};
+  const orderBonus = [...new Set(orders)].filter(o => ORDER_SKILL[o]).map(o => ({o, sks:ORDER_SKILL[o], v:Math.max(1, m.wis)}));
   const jack = lvlOf("Bard") >= 2;
   const skills = ALL_SKILLS.map(sk => {
-    const a = SKILLS[sk]; let b = m[a] + (orderSkills.has(sk) ? Math.max(1, m.wis) : 0), tag = "";
+    const ob = orderBonus.filter(x => x.sks.includes(sk));
+    const a = SKILLS[sk]; let b = m[a] + ob.reduce((t, x) => t + x.v, 0), tag = "";
     if (exp[sk]) { b += 2 * pb; tag = "E"; } else if (prof[sk]) { b += pb; tag = "P"; }
     else if (jack) { b += Math.floor(pb / 2); tag = "½"; }
-    return {sk, a, b, tag, why:(prof[sk] || []).concat(exp[sk] ? [exp[sk].includes("Expertise") ? exp[sk] : exp[sk] + " (Expertise)"] : [])};
+    return {sk, a, b, tag, why:(prof[sk] || []).concat(exp[sk] ? [exp[sk].includes("Expertise") ? exp[sk] : exp[sk] + " (Expertise)"] : [])
+      .concat(ob.map(x => `${x.o} +${x.v} (Wis)`))};
   });
   // saves (only the first class grants save proficiencies)
   const saveProf = new Set(c.saves);
