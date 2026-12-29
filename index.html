@@ -363,6 +363,324 @@ header h1, #sheet h2, #sheet h3{overflow-wrap:anywhere;word-break:break-word;min
   .ui body{padding-bottom:0}
 }
 </style>
+<script>(function(){var d=document.documentElement,T=["atlas","codex","heraldic","classic"],t=null,m=null;
+try{m=/(?:^|[?&])theme=([^&#]*)/.exec(location.search.slice(1));}catch(e){}
+if(m){var v=decodeURIComponent(m[1]).toLowerCase();if(T.indexOf(v)>=0){t=v;try{sessionStorage.setItem("eldranor-look-visit",v)}catch(e){}}
+ try{var q=location.search.slice(1).split("&").filter(function(p){return !/^theme=/.test(p)}).join("&");history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash)}catch(e){}}
+if(!t){try{t=sessionStorage.getItem("eldranor-look-visit")}catch(e){}if(T.indexOf(t)<0)t=null}
+if(!t){try{t=localStorage.getItem("eldranor-look")}catch(e){}if(T.indexOf(t)<0)t="atlas"}
+d.setAttribute("data-theme",t);})();</script>
+<style id="looks">
+@font-face{font-family:"Bookinsanity";src:url("assets/fonts/Bookinsanity.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bookinsanity";src:url("assets/fonts/Bookinsanity-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bookinsanity";src:url("assets/fonts/Bookinsanity-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Mr Eaves";src:url("assets/fonts/Mr-Eaves-Small-Caps.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nodesto";src:url("assets/fonts/Nodesto-Caps-Condensed.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nodesto";src:url("assets/fonts/NodestoCapsCondensed-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Solbera";src:url("assets/fonts/Solbera-Imitation.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cinzel";src:url("assets/fonts/cinzel-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/fonts/source-sans-3-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("assets/fonts/source-sans-3-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+/* ---- look: atlas ---- */
+@media screen{:root:where([data-theme=atlas]){--ink:#1e1a15;--red:#58180d;--rust:#922610;--gold:#a8832f;--gold2:#c9ad6a;--paper:#f3e4c3;--card:#fbf2dc;--line:#cfb682;--muted:#5e4b36;}}
+@media screen{:where(html[data-theme=atlas]) body{background:#efe0bf url(assets/parchment.jpg) center top/cover fixed;font-family:"Bookinsanity",Georgia,serif;font-size:15px}}
+@media screen{:where(html[data-theme=atlas]) header{background:radial-gradient(120% 140% at 50% 0,#6b2414 0,#3e140a 70%) ;border-bottom:0;box-shadow:inset 0 -3px 0 #a8832f,inset 0 -5px 0 #3e140a,inset 0 -6px 0 #c9ad6a;padding-bottom:18px}}
+@media screen{:where(html[data-theme=atlas]) header h1{font:700 34px/1 "Nodesto",serif;letter-spacing:.04em;font-variant:normal;color:#fbeccf;text-shadow:0 2px 0 #2a0d05}}
+@media screen{:where(html[data-theme=atlas]) header h1 small{font:italic 14px/1.3 "Bookinsanity",serif;color:#e8cf98;margin-top:4px;letter-spacing:0}}
+@media screen{:where(html[data-theme=atlas]) header{justify-content:flex-start}}
+@media screen{:where(html[data-theme=atlas]) header .tools{margin-left:auto}}
+@media screen{:where(html[data-theme=atlas]) .crest{flex:0 0 auto;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20transform%3D%27translate(32%2032)%27%3E%3Ccircle%20r%3D%2729%27%20fill%3D%27none%27%20stroke%3D%27%23e2c27a%27%20stroke-width%3D%271.5%27%2F%3E%3Ccircle%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23e2c27a%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20transform%3D%27rotate(0)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23e2c27a%27%2F%3E%3Cpath%20transform%3D%27rotate(0)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%237a200d%27%2F%3E%3Cpath%20transform%3D%27rotate(90)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23e2c27a%27%2F%3E%3Cpath%20transform%3D%27rotate(90)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%237a200d%27%2F%3E%3Cpath%20transform%3D%27rotate(180)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23e2c27a%27%2F%3E%3Cpath%20transform%3D%27rotate(180)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%237a200d%27%2F%3E%3Cpath%20transform%3D%27rotate(270)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23e2c27a%27%2F%3E%3Cpath%20transform%3D%27rotate(270)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%237a200d%27%2F%3E%3Cpath%20transform%3D%27rotate(45)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23e2c27a%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(135)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23e2c27a%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(225)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23e2c27a%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(315)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23e2c27a%27%20opacity%3D%27.8%27%2F%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%237a200d%27%20stroke%3D%27%23e2c27a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 0 #2a0d05)}}
+@media screen{:where(html[data-theme=atlas]) .tools button,:where(html[data-theme=atlas]) #sheetTools button{background:linear-gradient(#fbf1da,#ecd9ae);border:1px solid #a8832f;color:#3e140a;font-family:"Mr Eaves","Bookinsanity",serif;font-size:16px;letter-spacing:.02em}}
+@media screen{:where(html[data-theme=atlas]) .tools button.danger{background:transparent;color:#fbeccf;border-color:#c9ad6a}}
+@media screen{:where(html[data-theme=atlas]) #stepbar{background:#2a0e06;border-bottom:1px solid #a8832f}}
+@media screen{:where(html[data-theme=atlas]) #stepbar [role=tab]{font-family:"Mr Eaves",serif;font-size:18px;color:#ecd29a;border-right:1px solid #5a2414}}
+@media screen{:where(html[data-theme=atlas]) #stepbar [role=tab][aria-selected=true]{background:linear-gradient(#fbf2dc,#f0dfb8);color:#58180d;box-shadow:inset 0 3px 0 #a8832f}}
+@media screen{:where(html[data-theme=atlas]) #stepbar .n{background:transparent;border:1.5px solid currentColor;color:inherit;line-height:19px;font-family:"Bookinsanity",serif;font-weight:700}}
+@media screen{:where(html[data-theme=atlas]) #sumbar{background:linear-gradient(#58180d,#3e140a);border-bottom:0;box-shadow:inset 0 -2px 0 #a8832f;font-family:"Bookinsanity",serif}}
+@media screen{:where(html[data-theme=atlas]) #sumbar .st b,:where(html[data-theme=atlas]) #sumbar .who b{font-family:"Mr Eaves",serif;font-size:18px;color:#f2d79a}}
+@media screen{:where(html[data-theme=atlas]) section.card,:where(html[data-theme=atlas]) #sheet{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27rotate(0%2015%2015)%27%20fill%3D%27none%27%20stroke%3D%27%23a8832f%27%3E%3Cpath%20d%3D%27M1.5%2029V7.5a6%206%200%200%201%206-6H29%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M5%2029V10.5A5.5%205.5%200%200%201%2010.5%205H29%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M9%209c5%200%208%203%208%208-5%200-8-3-8-8z%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%20opacity%3D%27.85%27%2F%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%272.2%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left 3px top 3px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27rotate(90%2015%2015)%27%20fill%3D%27none%27%20stroke%3D%27%23a8832f%27%3E%3Cpath%20d%3D%27M1.5%2029V7.5a6%206%200%200%201%206-6H29%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M5%2029V10.5A5.5%205.5%200%200%201%2010.5%205H29%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M9%209c5%200%208%203%208%208-5%200-8-3-8-8z%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%20opacity%3D%27.85%27%2F%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%272.2%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right 3px top 3px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27rotate(270%2015%2015)%27%20fill%3D%27none%27%20stroke%3D%27%23a8832f%27%3E%3Cpath%20d%3D%27M1.5%2029V7.5a6%206%200%200%201%206-6H29%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M5%2029V10.5A5.5%205.5%200%200%201%2010.5%205H29%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M9%209c5%200%208%203%208%208-5%200-8-3-8-8z%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%20opacity%3D%27.85%27%2F%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%272.2%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left 3px bottom 3px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27rotate(180%2015%2015)%27%20fill%3D%27none%27%20stroke%3D%27%23a8832f%27%3E%3Cpath%20d%3D%27M1.5%2029V7.5a6%206%200%200%201%206-6H29%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M5%2029V10.5A5.5%205.5%200%200%201%2010.5%205H29%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M9%209c5%200%208%203%208%208-5%200-8-3-8-8z%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%20opacity%3D%27.85%27%2F%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%272.2%27%20fill%3D%27%23922610%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right 3px bottom 3px no-repeat,#fbf2dc;
+  border:1px solid #a8832f;border-radius:2px;box-shadow:inset 0 0 0 4px #fbf2dc,inset 0 0 0 5px rgba(168,131,47,.55),0 2px 6px rgba(70,35,10,.22)}}
+@media screen{:where(html[data-theme=atlas]) section.card{padding:16px 20px}}
+@media screen{:where(html[data-theme=atlas]) .card.flash{box-shadow:inset 0 0 0 4px #fbf2dc,inset 0 0 0 5px rgba(168,131,47,.55),0 0 0 3px #a8832f}}
+@media screen{:where(html[data-theme=atlas]) section.card > h2,:where(html[data-theme=atlas]) .mchrow h2,:where(html[data-theme=atlas]) .notesd > summary.h2s{font:400 24px/1.1 "Mr Eaves",serif;color:#58180d;font-variant:normal;letter-spacing:.01em}}
+@media screen{:where(html[data-theme=atlas]) section.card > h2{border-bottom:0;padding-bottom:6px;background:linear-gradient(90deg,#922610,#c9ad6a 70%,transparent) left bottom/100% 2px no-repeat}}
+@media screen{:where(html[data-theme=atlas]) .mchrow{border-bottom:0;background:linear-gradient(90deg,#922610,#c9ad6a 70%,transparent) left bottom/100% 2px no-repeat}}
+@media screen{:where(html[data-theme=atlas]) section.card > h2::first-letter,:where(html[data-theme=atlas]) .mchrow h2::first-letter,:where(html[data-theme=atlas]) #sheet h3::first-letter{font-family:"Solbera",serif;color:#922610;font-size:1.45em;line-height:.8;margin-right:1px}}
+@media screen{:where(html[data-theme=atlas]) #sheet h3{font:400 20px/1.1 "Mr Eaves",serif;color:#58180d;font-variant:normal;border-bottom:0;padding-bottom:4px;background:linear-gradient(90deg,#922610,#c9ad6a 70%,transparent) left bottom/100% 1.5px no-repeat}}
+@media screen{:where(html[data-theme=atlas]) .sheet-head h2{font:700 32px/1.05 "Nodesto",serif;color:#58180d;font-variant:normal;letter-spacing:.02em}}
+@media screen{:where(html[data-theme=atlas]) .sheet-head p{font-style:italic}}
+@media screen{:where(html[data-theme=atlas]) #sheet{position:relative;isolation:isolate}}
+@media screen{:where(html[data-theme=atlas]) #sheet::before{content:"";position:absolute;inset:6px;z-index:-1;pointer-events:none;background:url(assets/map.jpg) center 30%/cover no-repeat;opacity:.1;filter:sepia(.5) blur(.6px)}}
+@media screen{:where(html[data-theme=atlas]) #sheetNav{background:#f3e4c3;border-color:#a8832f}}
+@media screen{:where(html[data-theme=atlas]) #sheetNav a{font-family:"Mr Eaves",serif;font-size:17px;font-variant:normal;color:#58180d}}
+@media screen{:where(html[data-theme=atlas]) .stat{background:#fdf6e6;border:1px solid #a8832f;border-radius:3px;box-shadow:inset 0 2px 0 #922610}}
+@media screen{:where(html[data-theme=atlas]) .stat span,:where(html[data-theme=atlas]) .ab span{font-family:"Mr Eaves",serif;font-size:14px;letter-spacing:.06em;color:#58180d}}
+@media screen{:where(html[data-theme=atlas]) .stat b{font-family:"Bookinsanity",serif;color:#58180d}}
+@media screen{:where(html[data-theme=atlas]) .ab{background:#fdf6e6;border:1.5px solid #a8832f;border-radius:4px 4px 22px 22px;box-shadow:inset 0 0 0 2px #fbf2dc,inset 0 0 0 3px rgba(168,131,47,.4)}}
+@media screen{:where(html[data-theme=atlas]) .ab small{border-color:#a8832f;background:#fbf2dc}}
+@media screen{:where(html[data-theme=atlas]) input[type=text],:where(html[data-theme=atlas]) input[type=number],:where(html[data-theme=atlas]) input[type=search],:where(html[data-theme=atlas]) select,:where(html[data-theme=atlas]) textarea{background:#fffaf0;border-color:#bfa26a;font-family:"Bookinsanity",Georgia,serif}}
+@media screen{:where(html[data-theme=atlas]) .chip{background:#fffaf0;border-color:#cfb682}}
+@media screen{:where(html[data-theme=atlas]) .chip.on{background:#efd9a6;border-color:#a8832f}}
+@media screen{:where(html[data-theme=atlas]) .pchip,:where(html[data-theme=atlas]) .tag{background:#ead6a8;color:#4a2a10}}
+@media screen{:where(html[data-theme=atlas]) details.trait{border-left:2px solid #a8832f}}
+@media screen{:where(html[data-theme=atlas]) details.trait summary,:where(html[data-theme=atlas]) details.about > summary,:where(html[data-theme=atlas]) details.mcd > summary{color:#58180d;font-family:"Bookinsanity",serif}}
+@media screen{:where(html[data-theme=atlas]) .lv{background:#58180d}}
+@media screen{:where(html[data-theme=atlas]) .stepnav button{background:linear-gradient(#fbf1da,#ecd9ae);font-family:"Mr Eaves",serif;font-size:18px}}
+@media screen{:where(html[data-theme=atlas]) .stepnav button.next{background:linear-gradient(#7a2412,#58180d);border-color:#3e140a;color:#fbeccf}}
+@media screen{:where(html[data-theme=atlas]) table.invt th,:where(html[data-theme=atlas]) .splh{background:#ead6a8;font-family:"Mr Eaves",serif;font-size:14px}}
+@media screen{:where(html[data-theme=atlas]) .invwrap,:where(html[data-theme=atlas]) .spl-list{background:#fffaf0}}
+@media screen{:where(html[data-theme=atlas]) #peopleInfo img.art{display:none}}
+@media screen{:where(html[data-theme=atlas]) .pbanner{position:relative;height:230px;margin:0 0 14px;border:1px solid #a8832f;border-radius:2px;overflow:hidden;box-shadow:inset 0 0 0 4px #fbf2dc,0 2px 6px rgba(70,35,10,.22);background:#f3e4c3}}
+@media screen{:where(html[data-theme=atlas]) .pbanner .pb-img{position:absolute;inset:5px;background:center 7%/cover no-repeat;border:1px solid rgba(168,131,47,.55)}}
+@media screen{:where(html[data-theme=atlas]) .pbanner .pb-cap{position:absolute;left:5px;bottom:5px;padding:20px 40px 8px 16px;background:linear-gradient(90deg,rgba(40,14,6,.9),rgba(40,14,6,.75) 70%,transparent);color:#fbeccf}}
+@media screen{:where(html[data-theme=atlas]) .pbanner .pb-k{display:block;font:italic 14px/1 "Bookinsanity",serif;color:#f6e2b4}}
+@media screen{:where(html[data-theme=atlas]) .pbanner .pb-n{display:block;font:700 30px/1 "Nodesto",serif;letter-spacing:.04em;text-shadow:0 2px 0 #2a0d05}}
+@media screen and (max-width:899px){:where(html[data-theme=atlas]) header{padding:8px 10px 12px}:where(html[data-theme=atlas]) header h1{font-size:23px}:where(html[data-theme=atlas]) .crest{width:32px;height:32px}:where(html[data-theme=atlas]) #stepbar [role=tab]{font-family:"Bookinsanity",serif;font-size:12px}:where(html[data-theme=atlas]) #stepbar [role=tab][aria-selected=true]{box-shadow:inset 0 3px 0 #a8832f}:where(html[data-theme=atlas]) .pbanner{height:150px}:where(html[data-theme=atlas]) .pbanner .pb-n{font-size:25px}:where(html[data-theme=atlas]) section.card{padding:12px 13px}:where(html[data-theme=atlas]) #sumbar .st b,:where(html[data-theme=atlas]) #sumbar .who b{font-size:15px}}
+@media screen{:where(html[data-theme=atlas]) .chip.dim{opacity:.85}}
+@media screen{:where(html[data-theme=atlas]) .btn.sm{background:#ead6a8;color:#58180d;border:1px solid #a8832f}}
+@media screen{:where(html[data-theme=atlas]) input[type=checkbox],:where(html[data-theme=atlas]) input[type=radio]{accent-color:#7a2412}}
+@media screen{:where(html[data-theme=atlas]) section.card > h2::first-letter,:where(html[data-theme=atlas]) .mchrow h2::first-letter,:where(html[data-theme=atlas]) #sheet h3::first-letter{font-family:inherit;font-size:1.3em;line-height:1;margin:0;letter-spacing:0;color:#922610}}
+@media screen{:where(html[data-theme=atlas]) #sheet::before{opacity:.045;filter:sepia(.5) blur(1.5px)}}
+@media screen{:where(html[data-theme=atlas]) .stat,:where(html[data-theme=atlas]) .ab{position:relative;background-color:#fdf6e6}}
+@media screen{:where(html[data-theme=atlas]) #sumbar .st b,:where(html[data-theme=atlas]) #sumbar .who b{font-family:"Bookinsanity",Georgia,serif;font-size:16px;font-variant:normal;font-variant-numeric:lining-nums}}
+@media screen{:where(html[data-theme=atlas]) .stat b,:where(html[data-theme=atlas]) .ab b,:where(html[data-theme=atlas]) .ab small,:where(html[data-theme=atlas]) .ab em,:where(html[data-theme=atlas]) #stepbar .n{font-variant-numeric:lining-nums}}
+@media screen{:where(html[data-theme=atlas]) section.card,:where(html[data-theme=atlas]) #sheet{background-size:30px 30px}}
+@media screen{:where(html[data-theme=atlas]) section.card{padding:18px 26px}}
+@media screen{:where(html[data-theme=atlas]) ::placeholder{color:#6d5a48;opacity:1}}
+/* ---- look: codex ---- */
+@media screen{:root:where([data-theme=codex]){--ink:#f1e6cf;--red:#f0b56a;--gold:#c9a24e;--paper:#2c2017;--card:#241a13;--line:#5c4630;--muted:#cdb995;--bad:#ff8a73;--good:#9fd08a;}}
+@media screen{:where(html[data-theme=codex]){background:#140d08}}
+@media screen{:where(html[data-theme=codex]) body{color:#f1e6cf;font-family:"Bookinsanity",Georgia,serif;font-size:15px;
+  background:radial-gradient(90% 60% at 50% 0,rgba(255,170,80,.16),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(#1d130c,#120b07) fixed}}
+@media screen{:where(html[data-theme=codex]) header{background:linear-gradient(#0f0905,#1e140c);border-bottom:0;box-shadow:inset 0 -1px 0 #c9a24e,inset 0 -4px 0 #0f0905,inset 0 -5px 0 rgba(201,162,78,.5)}}
+@media screen{:where(html[data-theme=codex]) header{justify-content:flex-start}}
+@media screen{:where(html[data-theme=codex]) header .tools{margin-left:auto}}
+@media screen{:where(html[data-theme=codex]) header h1{font:700 34px/1 "Nodesto",serif;letter-spacing:.05em;font-variant:normal;color:#f3d48c;
+  background:linear-gradient(#fbe7b0,#d9a74a 55%,#a77a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #000)}}
+@media screen{:where(html[data-theme=codex]) header h1 small{font:italic 14px/1.3 "Bookinsanity",serif;color:#d8c39a;-webkit-text-fill-color:#d8c39a;margin-top:4px}}
+@media screen{:where(html[data-theme=codex]) .crest{flex:0 0 auto;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20transform%3D%27translate(32%2032)%27%3E%3Ccircle%20r%3D%2729%27%20fill%3D%27none%27%20stroke%3D%27%23f3d48c%27%20stroke-width%3D%271.5%27%2F%3E%3Ccircle%20r%3D%2724%27%20fill%3D%27none%27%20stroke%3D%27%23f3d48c%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20transform%3D%27rotate(0)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23f3d48c%27%2F%3E%3Cpath%20transform%3D%27rotate(0)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%231a110a%27%2F%3E%3Cpath%20transform%3D%27rotate(90)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23f3d48c%27%2F%3E%3Cpath%20transform%3D%27rotate(90)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%231a110a%27%2F%3E%3Cpath%20transform%3D%27rotate(180)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23f3d48c%27%2F%3E%3Cpath%20transform%3D%27rotate(180)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%231a110a%27%2F%3E%3Cpath%20transform%3D%27rotate(270)%27%20d%3D%27M0-30L5-5L0%200Z%27%20fill%3D%27%23f3d48c%27%2F%3E%3Cpath%20transform%3D%27rotate(270)%27%20d%3D%27M0-30L-5-5L0%200Z%27%20fill%3D%27%231a110a%27%2F%3E%3Cpath%20transform%3D%27rotate(45)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23f3d48c%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(135)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23f3d48c%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(225)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23f3d48c%27%20opacity%3D%27.8%27%2F%3E%3Cpath%20transform%3D%27rotate(315)%27%20d%3D%27M0-19L3.5-3.5L0%200L-3.5-3.5Z%27%20fill%3D%27%23f3d48c%27%20opacity%3D%27.8%27%2F%3E%3Ccircle%20r%3D%273%27%20fill%3D%27%231a110a%27%20stroke%3D%27%23f3d48c%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,180,90,.45))}}
+@media screen{:where(html[data-theme=codex]) .tools button,:where(html[data-theme=codex]) #sheetTools button,:where(html[data-theme=codex]) .stepnav button{background:linear-gradient(#3a2a1c,#2a1d13);color:#f3d48c;border:1px solid #8a6a32;font-family:"Mr Eaves","Bookinsanity",serif;font-size:16px}}
+@media screen{:where(html[data-theme=codex]) .tools button:hover,:where(html[data-theme=codex]) #sheetTools button:hover{background:#4a3523}}
+@media screen{:where(html[data-theme=codex]) .tools button.danger{background:transparent;color:#ffb09e;border-color:#a8553f}}
+@media screen{:where(html[data-theme=codex]) .stepnav button{font-size:18px}}
+@media screen{:where(html[data-theme=codex]) .stepnav button.next{background:linear-gradient(#d9a74a,#a77a2a);color:#1a0f07;border-color:#f3d48c}}
+@media screen{:where(html[data-theme=codex]) #stepbar{background:#0c0704;border-bottom:1px solid #6b5228}}
+@media screen{:where(html[data-theme=codex]) #stepbar [role=tab]{font-family:"Mr Eaves",serif;font-size:18px;color:#cdb37a;border-right:1px solid #2e2014}}
+@media screen{:where(html[data-theme=codex]) #stepbar [role=tab]:hover{background:#21160d}}
+@media screen{:where(html[data-theme=codex]) #stepbar [role=tab][aria-selected=true]{background:radial-gradient(80% 120% at 50% 100%,rgba(255,176,80,.28),transparent 70%),#2c2017;color:#ffd98e;box-shadow:inset 0 -3px 0 #e0b45c}}
+@media screen{:where(html[data-theme=codex]) #stepbar .n{background:transparent;border:1.5px solid currentColor;color:inherit;line-height:19px}}
+@media screen{:where(html[data-theme=codex]) #sumbar{background:linear-gradient(#24180f,#1a110a);color:#f1e6cf;border-bottom:1px solid #8a6a32;font-family:"Bookinsanity",serif}}
+@media screen{:where(html[data-theme=codex]) #sumbar .st b,:where(html[data-theme=codex]) #sumbar .who b{font-family:"Mr Eaves",serif;font-size:18px;color:#ffd98e}}
+@media screen{:where(html[data-theme=codex]) #sumbar .ss{color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) section.card,:where(html[data-theme=codex]) #sheet{background:linear-gradient(rgba(255,190,110,.05),transparent 120px),#241a13;border:1px solid #6b5228;border-radius:4px;
+  box-shadow:inset 0 0 0 3px #241a13,inset 0 0 0 4px rgba(201,162,78,.35),0 4px 14px rgba(0,0,0,.55)}}
+@media screen{:where(html[data-theme=codex]) section.card{padding:16px 20px}}
+@media screen{:where(html[data-theme=codex]) .card.flash{box-shadow:0 0 0 3px #e0b45c}}
+@media screen{:where(html[data-theme=codex]) section.card > h2,:where(html[data-theme=codex]) .mchrow h2,:where(html[data-theme=codex]) .notesd > summary.h2s{font:400 24px/1.1 "Mr Eaves",serif;color:#f3d48c;font-variant:normal;text-shadow:0 0 10px rgba(255,180,90,.25)}}
+@media screen{:where(html[data-theme=codex]) section.card > h2{border-bottom:0;padding-bottom:6px;background:linear-gradient(90deg,#e0b45c,rgba(224,180,92,.25) 70%,transparent) left bottom/100% 1.5px no-repeat}}
+@media screen{:where(html[data-theme=codex]) .mchrow{border-bottom:0;background:linear-gradient(90deg,#e0b45c,rgba(224,180,92,.25) 70%,transparent) left bottom/100% 1.5px no-repeat}}
+@media screen{:where(html[data-theme=codex]) section.card > h2::first-letter,:where(html[data-theme=codex]) .mchrow h2::first-letter,:where(html[data-theme=codex]) #sheet h3::first-letter{font-family:"Solbera",serif;color:#ffcf7a;font-size:1.45em;line-height:.8}}
+@media screen{:where(html[data-theme=codex]) #sheet h3{font:400 20px/1.1 "Mr Eaves",serif;color:#f3d48c;font-variant:normal;border-bottom:1px solid rgba(224,180,92,.45)}}
+@media screen{:where(html[data-theme=codex]) #sheet{position:relative;isolation:isolate}}
+@media screen{:where(html[data-theme=codex]) #sheet::before{content:"";position:absolute;inset:5px;z-index:-1;pointer-events:none;background:url(assets/map.jpg) center 30%/cover no-repeat;opacity:.07;filter:sepia(1) blur(.6px)}}
+@media screen{:where(html[data-theme=codex]){color-scheme:dark}}
+@media screen{:where(html[data-theme=codex]) .sheet-head h2{font:700 32px/1.05 "Nodesto",serif;color:#ffd98e;font-variant:normal;letter-spacing:.03em}}
+@media screen{:where(html[data-theme=codex]) .sheet-head p,:where(html[data-theme=codex]) .meta,:where(html[data-theme=codex]) .small,:where(html[data-theme=codex]) .src,:where(html[data-theme=codex]) .legend,:where(html[data-theme=codex]) .ab3,:where(html[data-theme=codex]) .foot,:where(html[data-theme=codex]) .flavor,:where(html[data-theme=codex]) #sheet small,:where(html[data-theme=codex]) .stat small,:where(html[data-theme=codex]) .stat span,:where(html[data-theme=codex]) .ab span,:where(html[data-theme=codex]) .ab em,:where(html[data-theme=codex]) .spm,:where(html[data-theme=codex]) .lock{color:#cdb995}}
+@media screen{:where(html[data-theme=codex]) .sps{color:#e4d6bb}}
+@media screen{:where(html[data-theme=codex]) .spd summary{color:#e0b45c}}
+@media screen{:where(html[data-theme=codex]) #sheetNav{background:#1d140d;border-color:#6b5228;border-bottom-color:#c9a24e}}
+@media screen{:where(html[data-theme=codex]) #sheetNav a{color:#f3d48c;font-family:"Mr Eaves",serif;font-size:17px;font-variant:normal}}
+@media screen{:where(html[data-theme=codex]) .stat,:where(html[data-theme=codex]) .ab{background:#1a120c;border:1px solid #8a6a32;color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) .stat b{color:#ffd98e;font-family:"Bookinsanity",serif}}
+@media screen{:where(html[data-theme=codex]) .stat span,:where(html[data-theme=codex]) .ab span{font-family:"Mr Eaves",serif;font-size:14px;letter-spacing:.06em}}
+@media screen{:where(html[data-theme=codex]) .ab{border-radius:4px 4px 22px 22px;box-shadow:inset 0 1px 0 rgba(255,200,120,.25)}}
+@media screen{:where(html[data-theme=codex]) .ab small{border-color:#8a6a32;background:#2c2017;color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) .ab em.sp{color:#ffcf7a}}
+@media screen{:where(html[data-theme=codex]) input[type=text],:where(html[data-theme=codex]) input[type=number],:where(html[data-theme=codex]) input[type=search],:where(html[data-theme=codex]) select,:where(html[data-theme=codex]) textarea{background:#160f0a;color:#f1e6cf;border-color:#7a5d33;font-family:"Bookinsanity",Georgia,serif}}
+@media screen{:where(html[data-theme=codex]) select option{background:#160f0a;color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) ::placeholder{color:#a8977a}}
+@media screen{:where(html[data-theme=codex]) .chip{background:#1a120c;border-color:#5c4630;color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) .chip.on{background:#4a3518;border-color:#e0b45c;color:#ffe7b5}}
+@media screen{:where(html[data-theme=codex]) .pchip,:where(html[data-theme=codex]) .tag{background:#3a2a1a;color:#f3d9a8}}
+@media screen{:where(html[data-theme=codex]) .tag.c{background:#1e3350;color:#cfe1ff}}
+@media screen{:where(html[data-theme=codex]) .tag.r{background:#24401c;color:#d6f0c6}}
+@media screen{:where(html[data-theme=codex]) details.trait{border-left:2px solid #8a6a32}}
+@media screen{:where(html[data-theme=codex]) details.trait summary,:where(html[data-theme=codex]) details.about > summary,:where(html[data-theme=codex]) details.mcd > summary,:where(html[data-theme=codex]) .linkbtn,:where(html[data-theme=codex]) #sheetNav a,:where(html[data-theme=codex]) .lv{color:#f3d48c}}
+@media screen{:where(html[data-theme=codex]) .feats details.trait summary{color:#f1e6cf}}
+@media screen{:where(html[data-theme=codex]) details.trait.future summary{color:#bfae8e}}
+@media screen{:where(html[data-theme=codex]) .lv{background:#5a3a14;color:#ffe7b5}}
+@media screen{:where(html[data-theme=codex]) .warn{background:#3a1a14;border-color:#8a3d2c;color:#ffd9cf}}
+@media screen{:where(html[data-theme=codex]) .ok{background:#17301a;border-color:#3f6b3a;color:#c8ecb9}}
+@media screen{:where(html[data-theme=codex]) .nudge{background:#3a2a0e;border-color:#8a6a32;color:#ffd98e}}
+@media screen{:where(html[data-theme=codex]) .steptodo{background:#33170f;border-color:#8a3d2c}}
+@media screen{:where(html[data-theme=codex]) .steptodo button{color:#f1e6cf;border-top-color:#5a2a1e}}
+@media screen{:where(html[data-theme=codex]) #todoList{background:#241a13;border-color:#c9a24e}}
+@media screen{:where(html[data-theme=codex]) #todoList button{color:#f1e6cf;border-bottom-color:#3e2e1e}}
+@media screen{:where(html[data-theme=codex]) #todoList button:hover{background:#33251a}}
+@media screen{:where(html[data-theme=codex]) #todoBtn.done{background:#2f6b33;border-color:#9fd08a}}
+@media screen{:where(html[data-theme=codex]) #abil th,:where(html[data-theme=codex]) #abil td,:where(html[data-theme=codex]) table.skills td,:where(html[data-theme=codex]) .fline,:where(html[data-theme=codex]) details th,:where(html[data-theme=codex]) details td,:where(html[data-theme=codex]) table.wtab td,:where(html[data-theme=codex]) table.wtab th,:where(html[data-theme=codex]) table.invt td{border-color:#3e2e1e}}
+@media screen{:where(html[data-theme=codex]) .invwrap,:where(html[data-theme=codex]) .spl-list{background:#1a120c;border-color:#5c4630}}
+@media screen{:where(html[data-theme=codex]) table.invt th,:where(html[data-theme=codex]) .splh{background:#33251a;color:#f3d48c}}
+@media screen{:where(html[data-theme=codex]) .spr{border-top-color:#3e2e1e}}
+@media screen{:where(html[data-theme=codex]) .spr.on{background:#33261a}}
+@media screen{:where(html[data-theme=codex]) .spr.locked{background:#2a2420}}
+@media screen{:where(html[data-theme=codex]) .spr.bad,:where(html[data-theme=codex]) table.wtab tr.bad td{background:#4a1f18}}
+@media screen{:where(html[data-theme=codex]) .spc .full b{color:#9fd08a}}
+@media screen{:where(html[data-theme=codex]) .spc .bad b{color:#ff8a73}}
+@media screen{:where(html[data-theme=codex]) .spsw{border-color:#8a6a32}}
+@media screen{:where(html[data-theme=codex]) .spsw button{background:#1a120c;color:#f1e6cf;border-right-color:#8a6a32}}
+@media screen{:where(html[data-theme=codex]) .spsw button[aria-pressed=true]{background:#4a3518;color:#ffd98e}}
+@media screen{:where(html[data-theme=codex]) .spsticky,:where(html[data-theme=codex]).ui .pointsrow{background:#241a13}}
+@media screen{:where(html[data-theme=codex]) .wbar{background:#3e2e1e}}
+@media screen{:where(html[data-theme=codex]) .slot,:where(html[data-theme=codex]) .mc,:where(html[data-theme=codex]) .spcard,:where(html[data-theme=codex]) .relic{border-color:#5c4630}}
+@media screen{:where(html[data-theme=codex]) .sheet-spells h4{border-color:#5c4630}}
+@media screen{:where(html[data-theme=codex]) #toast{background:#f3d48c;color:#1a0f07}}
+@media screen{:where(html[data-theme=codex]) a{color:#f3d48c}}
+@media screen{:where(html[data-theme=codex]) #peopleInfo img.art{display:none}}
+@media screen{:where(html[data-theme=codex]) img.art{border-color:#6b5228;filter:sepia(.15) brightness(.95)}}
+@media screen{:where(html[data-theme=codex]) .pbanner{position:relative;height:230px;margin:0 0 14px;border:1px solid #8a6a32;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 4px 14px rgba(0,0,0,.6),inset 0 0 0 1px #000}}
+@media screen{:where(html[data-theme=codex]) .pbanner .pb-img{position:absolute;inset:0;background:#8a5a2c center 7%/cover no-repeat;background-blend-mode:multiply;filter:brightness(.92) contrast(1.15) saturate(1.1)}}
+@media screen{:where(html[data-theme=codex]) .pbanner::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 35%,rgba(255,170,80,.18),transparent 60%),radial-gradient(120% 100% at 50% 50%,transparent 45%,rgba(10,6,3,.85))}}
+@media screen{:where(html[data-theme=codex]) .pbanner .pb-cap{position:absolute;z-index:1;left:0;bottom:0;padding:18px 44px 10px 18px;background:linear-gradient(90deg,rgba(10,6,3,.92),rgba(10,6,3,.8) 70%,transparent)}}
+@media screen{:where(html[data-theme=codex]) .pbanner .pb-k{display:block;font:italic 14px/1 "Bookinsanity",serif;color:#efdcb2}}
+@media screen{:where(html[data-theme=codex]) .pbanner .pb-n{display:block;font:700 30px/1 "Nodesto",serif;letter-spacing:.05em;color:#ffd98e;text-shadow:0 0 12px rgba(255,170,80,.5)}}
+@media screen and (max-width:899px){:where(html[data-theme=codex]) header{padding:8px 10px}:where(html[data-theme=codex]) header h1{font-size:23px}:where(html[data-theme=codex]) .crest{width:32px;height:32px}:where(html[data-theme=codex]).ui #btnMenu{background:#2a1d13;color:#f3d48c;border-color:#8a6a32}:where(html[data-theme=codex]).ui .tools{background:#1a110a}:where(html[data-theme=codex]).ui #stepbar{border-top:1px solid #c9a24e;background:#0c0704}:where(html[data-theme=codex]) #stepbar [role=tab]{font-family:"Bookinsanity",serif;font-size:12px}:where(html[data-theme=codex]) #stepbar [role=tab][aria-selected=true]{box-shadow:inset 0 3px 0 #e0b45c}:where(html[data-theme=codex]) .pbanner{height:150px}:where(html[data-theme=codex]) .pbanner .pb-n{font-size:25px}:where(html[data-theme=codex]) section.card{padding:12px 13px}:where(html[data-theme=codex]) #sumbar .st b,:where(html[data-theme=codex]) #sumbar .who b{font-size:15px}:where(html[data-theme=codex]) details summary::before{color:#e0b45c}}
+@media screen{:where(html[data-theme=codex]) .chip.dim{opacity:.85}}
+@media screen{:where(html[data-theme=codex]) .btn.sm{background:#3a2a1c;color:#f3d48c;border:1px solid #8a6a32}}
+@media screen{:where(html[data-theme=codex]) input[type=checkbox],:where(html[data-theme=codex]) input[type=radio]{accent-color:#d9a74a}}
+@media screen{:where(html[data-theme=codex]) section.card > h2::first-letter,:where(html[data-theme=codex]) .mchrow h2::first-letter,:where(html[data-theme=codex]) #sheet h3::first-letter{font-family:inherit;font-size:1.3em;line-height:1;margin:0;letter-spacing:0}}
+@media screen{:where(html[data-theme=codex]) #sheet::before{opacity:.04;filter:sepia(.6) blur(1.5px)}}
+@media screen{:where(html[data-theme=codex]) #sumbar .st b,:where(html[data-theme=codex]) #sumbar .who b{font-family:"Bookinsanity",Georgia,serif;font-size:16px;font-variant:normal;font-variant-numeric:lining-nums}}
+@media screen{:where(html[data-theme=codex]) .stat b,:where(html[data-theme=codex]) .ab b,:where(html[data-theme=codex]) .ab small,:where(html[data-theme=codex]) .ab em,:where(html[data-theme=codex]) #stepbar .n{font-variant-numeric:lining-nums}}
+@media screen{:where(html[data-theme=codex]) .pbanner .pb-img{background-color:transparent;background-blend-mode:normal;filter:sepia(.18) brightness(1.02) contrast(1.04)}}
+@media screen{:where(html[data-theme=codex]) .pbanner::after{background:radial-gradient(130% 100% at 50% 40%,transparent 60%,rgba(10,6,3,.55))}}
+@media screen{:where(html[data-theme=codex]) #todoBtn,:where(html[data-theme=codex]) .badge.on,:where(html[data-theme=codex]) #stepbar .badge.on{color:#1a0d08}}
+/* ---- look: heraldic ---- */
+@media screen{:root:where([data-theme=heraldic]){--acc:#7a200d;--acc-dk:#4a1408;--acc-soft:#f6e9e4;--ink:#1f1b16;--muted:#5a5148;--line:#ddd5c8;--card:#fff;--paper:#fff;--red:var(--acc);--gold:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic])[data-people=woodkin]{--acc:#2f6b2a;--acc-dk:#1c3f19;--acc-soft:#e8f1e3}}
+@media screen{:where(html[data-theme=heraldic])[data-people=emberkin]{--acc:#b23c12;--acc-dk:#5e1f08;--acc-soft:#fbe8dd}}
+@media screen{:where(html[data-theme=heraldic])[data-people=dwarves]{--acc:#6a4a2a;--acc-dk:#3a2814;--acc-soft:#f1e9df}}
+@media screen{:where(html[data-theme=heraldic])[data-people=frostborn]{--acc:#2f5f80;--acc-dk:#1a3549;--acc-soft:#e4eef5}}
+@media screen{:where(html[data-theme=heraldic])[data-people=humans]{--acc:#8a2a1a;--acc-dk:#4f170d;--acc-soft:#f6e6e2}}
+@media screen{:where(html[data-theme=heraldic])[data-people=deepsingers]{--acc:#1f5868;--acc-dk:#11323c;--acc-soft:#e1eef1}}
+@media screen{:where(html[data-theme=heraldic])[data-people=sandsharp]{--acc:#8a5a14;--acc-dk:#4c310a;--acc-soft:#f6ecdb}}
+@media screen{:where(html[data-theme=heraldic])[data-people=centaurs]{--acc:#8b4a2b;--acc-dk:#4c2816;--acc-soft:#f5e8e0}}
+@media screen{:where(html[data-theme=heraldic])[data-people=skyfolk]{--acc:#2f63a0;--acc-dk:#1a3a60;--acc-soft:#e4edf8}}
+@media screen{:where(html[data-theme=heraldic])[data-people=bogfolk]{--acc:#55652a;--acc-dk:#2f3a15;--acc-soft:#edf0e0}}
+@media screen{:where(html[data-theme=heraldic])[data-people=shiftskins]{--acc:#1f6f62;--acc-dk:#103f38;--acc-soft:#e0f1ee}}
+@media screen{:where(html[data-theme=heraldic])[data-people=deepfolk]{--acc:#5b3f8a;--acc-dk:#33224f;--acc-soft:#ece6f5}}
+@media screen{:where(html[data-theme=heraldic]) body{background:#f3f0ea;color:var(--ink);font:15.5px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}}
+@media screen{:where(html[data-theme=heraldic]) header{background:var(--acc-dk);border-bottom:0;box-shadow:inset 0 -4px 0 var(--acc);justify-content:flex-start;transition:background .3s}}
+@media screen{:where(html[data-theme=heraldic]) header .tools{margin-left:auto}}
+@media screen{:where(html[data-theme=heraldic]) header h1{font:700 26px/1.1 "Cinzel",Georgia,serif;letter-spacing:.06em;font-variant:normal;color:#fff}}
+@media screen{:where(html[data-theme=heraldic]) header h1 small{font:400 13.5px/1.3 "Source Sans 3",sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.86)}}
+@media screen{:where(html[data-theme=heraldic]) .crest{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--pimg) 50% 6%/290% no-repeat,#f3ead8;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .tools button,:where(html[data-theme=heraldic]) #sheetTools button{background:#fff;color:var(--acc-dk);border:1px solid rgba(0,0,0,.15);border-radius:8px;font-family:"Source Sans 3",sans-serif;font-weight:600}}
+@media screen{:where(html[data-theme=heraldic]) .tools button:hover{background:var(--acc-soft)}}
+@media screen{:where(html[data-theme=heraldic]) .tools button.danger{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}}
+@media screen{:where(html[data-theme=heraldic]) #stepbar{background:#fff;border-bottom:1px solid var(--line)}}
+@media screen{:where(html[data-theme=heraldic]) #stepbar [role=tab]{color:#3d362f;font-family:"Source Sans 3",sans-serif;font-weight:600;font-variant:normal;letter-spacing:.02em;text-transform:uppercase;font-size:13.5px;border-right:0}}
+@media screen{:where(html[data-theme=heraldic]) #stepbar [role=tab]:hover{background:var(--acc-soft)}}
+@media screen{:where(html[data-theme=heraldic]) #stepbar [role=tab][aria-selected=true]{background:var(--acc-soft);color:var(--acc-dk);font-weight:700;box-shadow:inset 0 -4px 0 var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) #stepbar .n{background:var(--acc);color:#fff}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar{background:var(--acc);border-bottom:0;color:#fff;font-family:"Source Sans 3",sans-serif}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar .st b,:where(html[data-theme=heraldic]) #sumbar .who b{color:#fff;font-weight:700}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar .ss{color:#fff}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar .st span{background:rgba(0,0,0,.18);border-radius:999px;padding:1px 9px}}
+@media screen{:where(html[data-theme=heraldic]) section.card,:where(html[data-theme=heraldic]) #sheet{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(40,30,20,.07)}}
+@media screen{:where(html[data-theme=heraldic]) section.card{padding:18px 18px 16px;background:linear-gradient(var(--acc),var(--acc)) top/100% 5px no-repeat,#fff}}
+@media screen{:where(html[data-theme=heraldic]) .card.flash{box-shadow:0 0 0 3px var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) section.card > h2,:where(html[data-theme=heraldic]) .mchrow h2,:where(html[data-theme=heraldic]) .notesd > summary.h2s{font:700 19px/1.2 "Cinzel",Georgia,serif;letter-spacing:.05em;color:var(--acc-dk);font-variant:normal;border-bottom:0;padding-bottom:7px;margin-bottom:10px;background:linear-gradient(var(--acc),var(--acc)) left bottom/44px 3px no-repeat,linear-gradient(#b8954a,#b8954a) 48px bottom/14px 3px no-repeat}}
+@media screen{:where(html[data-theme=heraldic]) .mchrow h2{background:none;padding-bottom:0}}
+@media screen{:where(html[data-theme=heraldic]) .mchrow{padding-bottom:7px;background:linear-gradient(var(--acc),var(--acc)) left bottom/44px 3px no-repeat,linear-gradient(#b8954a,#b8954a) 48px bottom/14px 3px no-repeat}}
+@media screen{:where(html[data-theme=heraldic]) .mchrow{border-bottom:0}}
+@media screen{:where(html[data-theme=heraldic]) #sheet h3{font:700 15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.06em;color:var(--acc-dk);font-variant:normal;border-bottom:2px solid var(--acc-soft);padding-bottom:4px}}
+@media screen{:where(html[data-theme=heraldic]) .sheet-head h2{font:700 30px/1.1 "Cinzel",Georgia,serif;color:var(--acc-dk);font-variant:normal;letter-spacing:.03em}}
+@media screen{:where(html[data-theme=heraldic]) #sheet{background:linear-gradient(var(--acc),var(--acc)) top/100% 6px no-repeat,#fff}}
+@media screen{:where(html[data-theme=heraldic]).ui #sheetNav + #sheet{border-radius:0 0 14px 14px}}
+@media screen{:where(html[data-theme=heraldic]) #sheetNav{background:#fff;border:0;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06)}}
+@media screen{:where(html[data-theme=heraldic]) #sheetNav a{color:var(--acc-dk);font-variant:normal;font-family:"Source Sans 3",sans-serif;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}}
+@media screen{:where(html[data-theme=heraldic]) .stat{background:#faf8f4;border:1px solid var(--line);border-radius:12px}}
+@media screen{:where(html[data-theme=heraldic]) .stat span,:where(html[data-theme=heraldic]) .ab span{color:var(--muted);font-weight:600;font-size:12px}}
+@media screen{:where(html[data-theme=heraldic]) .stat b{color:var(--acc-dk);font-family:"Source Sans 3",sans-serif;font-weight:700}}
+@media screen{:where(html[data-theme=heraldic]) .ab{background:#faf8f4;border:0;border-radius:12px;box-shadow:inset 0 -3px 0 var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .ab b{font-family:"Source Sans 3",sans-serif;font-weight:700}}
+@media screen{:where(html[data-theme=heraldic]) .ab small{background:#fff;border-color:var(--line)}}
+@media screen{:where(html[data-theme=heraldic]) .ab em.sp{color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) input[type=text],:where(html[data-theme=heraldic]) input[type=number],:where(html[data-theme=heraldic]) input[type=search],:where(html[data-theme=heraldic]) select,:where(html[data-theme=heraldic]) textarea{border:1px solid #c9bfb0;border-radius:8px;background:#fff;font-family:"Source Sans 3",sans-serif}}
+@media screen{:where(html[data-theme=heraldic]) select:focus,:where(html[data-theme=heraldic]) input:focus{border-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .chip{background:#fff;border-color:#c9bfb0;border-radius:999px}}
+@media screen{:where(html[data-theme=heraldic]) .chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-dk);font-weight:600}}
+@media screen{:where(html[data-theme=heraldic]) .chip input,:where(html[data-theme=heraldic]) input[type=checkbox]{accent-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .pchip{background:var(--acc);color:#fff;border-radius:999px;font-weight:600}}
+@media screen{:where(html[data-theme=heraldic]) .tag{background:var(--acc-soft);color:var(--acc-dk)}}
+@media screen{:where(html[data-theme=heraldic]) details.trait{border-left:3px solid var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) details.trait summary,:where(html[data-theme=heraldic]) details.about > summary,:where(html[data-theme=heraldic]) details.mcd > summary,:where(html[data-theme=heraldic]) .linkbtn{color:var(--acc-dk)}}
+@media screen{:where(html[data-theme=heraldic]) .feats details.trait summary{color:var(--ink)}}
+@media screen{:where(html[data-theme=heraldic]) .lv{background:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) :focus-visible{outline-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .stepnav button{background:#fff;border:1px solid #c9bfb0;border-radius:10px;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--acc-dk)}}
+@media screen{:where(html[data-theme=heraldic]) .stepnav button.next{background:var(--acc);border-color:var(--acc);color:#fff}}
+@media screen{:where(html[data-theme=heraldic]) .invwrap,:where(html[data-theme=heraldic]) .spl-list{background:#fff;border-color:var(--line);border-radius:10px}}
+@media screen{:where(html[data-theme=heraldic]) table.invt th,:where(html[data-theme=heraldic]) .splh{background:var(--acc-soft);color:var(--acc-dk)}}
+@media screen{:where(html[data-theme=heraldic]) .spsw{border-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .spsw button{border-right-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .spsw button[aria-pressed=true]{background:var(--acc);color:#fff}}
+@media screen{:where(html[data-theme=heraldic]) .spsw button[aria-pressed=true] small{color:rgba(255,255,255,.9)}}
+@media screen{:where(html[data-theme=heraldic]) .spr.on{background:var(--acc-soft)}}
+@media screen{:where(html[data-theme=heraldic]) .spsticky,:where(html[data-theme=heraldic]).ui .pointsrow{background:#fff}}
+@media screen{:where(html[data-theme=heraldic]) #todoList{border-color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .pbanner{display:none}}
+@media screen{:where(html[data-theme=heraldic]) #peopleInfo img.art{width:104px;height:104px;max-height:none;border-radius:50%;object-fit:cover;object-view-box:inset(3% 29% 55% 29%);background:#f3ead8;border:0;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc);margin:4px 6px 8px 14px}}
+@media screen{:where(html[data-theme=heraldic]) img.art{border-radius:12px}}
+@media screen and (max-width:899px){:where(html[data-theme=heraldic]) header{padding:6px 10px}:where(html[data-theme=heraldic]) header h1{font-size:18px;letter-spacing:.03em}:where(html[data-theme=heraldic]) .crest{width:34px;height:34px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--acc)}:where(html[data-theme=heraldic]).ui #btnMenu{background:#fff;color:var(--acc-dk);border-color:#fff;border-radius:8px;font-family:"Source Sans 3",sans-serif;font-weight:600}:where(html[data-theme=heraldic]).ui .tools{background:var(--acc-dk);border-color:var(--acc)}:where(html[data-theme=heraldic]).ui #stepbar{background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08)}:where(html[data-theme=heraldic]).ui #stepbar [role=tab]{text-transform:none;font-size:12px;letter-spacing:0;color:#3d362f}:where(html[data-theme=heraldic]).ui #stepbar [role=tab][aria-selected=true]{background:var(--acc-soft);color:var(--acc-dk);box-shadow:inset 0 3px 0 var(--acc)}:where(html[data-theme=heraldic]).ui #stepbar .ti{color:var(--acc)}:where(html[data-theme=heraldic]) #sumbar .st span{padding:0 6px}:where(html[data-theme=heraldic]) section.card{padding:12px 13px}:where(html[data-theme=heraldic]) #peopleInfo img.art{width:80px;height:80px}:where(html[data-theme=heraldic]) details summary::before{color:var(--acc)}}
+@media screen{:where(html[data-theme=heraldic]) .chip.dim{opacity:.85}}
+@media screen{:where(html[data-theme=heraldic]) .btn.sm{background:var(--acc-soft);color:var(--acc-dk);border:1px solid var(--line);border-radius:8px}}
+@media screen and (max-width:899px){:where(html[data-theme=heraldic]) #sumbar .st span{padding:0 3px;background:none;border-radius:0}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar .st span span{background:none;border-radius:0;padding:0}}
+@media screen{:where(html[data-theme=heraldic]) details.trait summary .sum1{display:block;margin:1px 0 0}}
+@media screen{:where(html[data-theme=heraldic]) #sumbar .st b,:where(html[data-theme=heraldic]) .stat b,:where(html[data-theme=heraldic]) .ab b,:where(html[data-theme=heraldic]) .ab small{font-variant-numeric:lining-nums}}
+@media screen{:where(html[data-theme=heraldic]) .crest{background:var(--pround,none) center/cover no-repeat,#f3ead8}}
+@media screen{:where(html[data-theme=heraldic]).has-pround #peopleInfo img.art{content:var(--pround);object-view-box:none;object-fit:cover}}
+@media screen and (max-width:899px){:where(html[data-theme=heraldic]) #sumbar .st span span{padding:0}}
+@media screen{:where(html[data-theme=heraldic]) details.trait summary{flex-wrap:wrap}}
+@media screen{:where(html[data-theme=heraldic]) details.trait summary .sum1{flex:0 0 100%}}
+
+/* ---- B15 looks: shared bits (all looks, incl. Classic) ---- */
+html:not([data-theme=atlas]):not([data-theme=codex]):not([data-theme=heraldic]) .crest,
+html:not([data-theme=atlas]):not([data-theme=codex]):not([data-theme=heraldic]) .pbanner,html.noart .pbanner{display:none !important}
+html.noart:where([data-theme=atlas],[data-theme=codex]) #peopleInfo img.art{display:inline}
+.tlook{position:relative}
+header.look-open{position:relative;z-index:70}
+#btnLook .lk-sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.35)}
+#lookPanel{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:4px;min-width:220px;padding:8px;
+  background:#fffaf0;color:#2b1d14;border:1px solid #b58a3a;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.35);font:15px/1.3 Georgia,serif;text-align:left}
+#lookPanel[hidden]{display:none}
+#lookPanel .lk-h{font-weight:bold;font-size:13px;color:#5b4632;padding:2px 4px}
+#lookPanel [role=radio]{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:5px;cursor:pointer;color:#2b1d14;font:15px/1.2 Georgia,serif}
+#lookPanel [role=radio]:hover{background:#f3e7cc}
+#lookPanel [role=radio][aria-checked=true]{background:#efdfb8;font-weight:bold}
+#lookPanel [role=radio]:focus-visible{outline:3px solid #7a200d;outline-offset:1px}
+#lookPanel [role=radio][aria-checked=true]::after{content:"\2713";margin-left:auto;color:#2f6b33}
+#lookPanel .lk-sw{flex:0 0 auto;width:34px;height:24px;border-radius:4px;border:1px solid rgba(0,0,0,.35)}
+.lk-atlas{background:linear-gradient(135deg,#58180d 0 45%,#c9ad6a 45% 55%,#f3e4c3 55%)}
+.lk-codex{background:linear-gradient(135deg,#1a110a 0 50%,#ffd98e 50% 58%,#2b2017 58%)}
+.lk-heraldic{background:linear-gradient(135deg,#2f6b4f 0 45%,#fff 45% 60%,#f3ead8 60%)}
+.lk-classic{background:linear-gradient(135deg,#5a2414 0 45%,#b58a3a 45% 55%,#f6eedb 55%)}
+@media (max-width:899px){#lookPanel{position:static;margin-top:6px;min-width:0}}
+/* print: one clean light style whatever the look (Atlas fonts, no textures, no map, no dark backgrounds) */
+@media print{
+  body{font-family:"Bookinsanity",Georgia,serif}
+  .sheet-head h2{font-family:"Nodesto","Bookinsanity",Georgia,serif;font-weight:700;letter-spacing:.02em}
+  .crest,.pbanner,#lookPanel{display:none !important}
+  .lv{background:none !important;color:#7a200d !important;box-shadow:inset 0 0 0 1px #7a200d}
+}
+
+</style>
 </head>
 <body>
 <div id="nojs" style="background:#a3271b;color:#fff;padding:14px 16px;font:16px/1.4 sans-serif;text-align:center">
@@ -376,6 +694,7 @@ Open this file in <b>Chrome, Edge, Firefox or Safari</b> instead (on a PC: right
   <div class="tools" id="tools">
     <span class="tg"><button id="btnLink" title="Copy a link that opens this exact build">Copy link</button><button id="btnCopy" title="Copy a short code you can paste in Discord">Copy build code</button><button id="btnPaste">Paste build code</button></span>
     <span class="tg"><button id="btnSave">Save file</button><button id="btnLoad">Open file</button><button id="btnPrint">Print / PDF</button></span>
+    <span class="tg tlook"><button type="button" id="btnLook" aria-haspopup="true" aria-expanded="false" aria-controls="lookPanel" title="Choose how the builder looks (only on this device)"><span class="lk-sw" aria-hidden="true"></span>Look</button><span id="lookPanel" role="radiogroup" aria-label="Look" hidden><span class="lk-h" aria-hidden="true">Look (this device only)</span><button type="button" role="radio" data-look="atlas" aria-checked="false"><span class="lk-sw lk-atlas" aria-hidden="true"></span>Illuminated Atlas</button><button type="button" role="radio" data-look="codex" aria-checked="false"><span class="lk-sw lk-codex" aria-hidden="true"></span>Night Codex</button><button type="button" role="radio" data-look="heraldic" aria-checked="false"><span class="lk-sw lk-heraldic" aria-hidden="true"></span>Heraldic Clean</button><button type="button" role="radio" data-look="classic" aria-checked="false"><span class="lk-sw lk-classic" aria-hidden="true"></span>Classic</button></span></span>
     <span class="tg"><button id="btnNew" class="danger" title="Start a new character">New</button></span>
     <input type="file" id="file" accept=".json" hidden>
   </div>
@@ -2685,6 +3004,109 @@ window.addEventListener("afterprint", () => { uiPrintClosed.forEach(d => { if (d
   UIS.step = "";
   showStep(step);
   if (typeof S !== "undefined" && UIS.D === null) { try { uiAfterRender(compute()); } catch (_) {} }
+})();
+</script>
+<script>// B15 looks: the Look picker + a decorative-only art layer.
+// Reads S.people; never writes the character, saves, links or build codes. The look lives in localStorage
+// ("eldranor-look") only; ?theme=... (handled in <head>) overrides it for this visit.
+(function () {
+  var d = document.documentElement, KEY = "eldranor-look", VKEY = "eldranor-look-visit";
+  var LOOKS = ["atlas", "codex", "heraldic", "classic"];
+  var NAMES = {atlas: "Illuminated Atlas", codex: "Night Codex", heraldic: "Heraldic Clean", classic: "Classic"};
+  var cur = function () { var t = d.getAttribute("data-theme"); return LOOKS.indexOf(t) >= 0 ? t : "atlas"; };
+
+  // ---------- picker (a radio group in the Share & save menu) ----------
+  var btn = document.getElementById("btnLook"), panel = document.getElementById("lookPanel");
+  var radios = panel ? [].slice.call(panel.querySelectorAll("[role=radio]")) : [];
+  function sync() {
+    var t = cur();
+    radios.forEach(function (r) { var on = r.getAttribute("data-look") === t; r.setAttribute("aria-checked", on ? "true" : "false"); r.tabIndex = on ? 0 : -1; });
+    if (btn) { btn.querySelector(".lk-sw").className = "lk-sw lk-" + t; btn.setAttribute("aria-label", "Look: " + NAMES[t]); }
+  }
+  function show(open, focus) {
+    if (!panel) return;
+    panel.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (h) h.classList.toggle("look-open", open);
+    if (open && focus) (radios.filter(function (r) { return r.tabIndex === 0; })[0] || radios[0]).focus();
+  }
+  function setLook(t) {
+    if (LOOKS.indexOf(t) < 0) return;
+    d.setAttribute("data-theme", t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    try { sessionStorage.removeItem(VKEY); } catch (e) {}
+    sync(); art(true);
+  }
+  if (btn && panel) {
+    btn.addEventListener("click", function (e) { e.stopPropagation(); show(panel.hidden, true); });
+    radios.forEach(function (r, i) {
+      r.addEventListener("click", function (e) { e.stopPropagation(); setLook(r.getAttribute("data-look")); r.focus(); });
+      r.addEventListener("keydown", function (e) {
+        var k = e.key, j = -1, n = radios.length;
+        if (k === "ArrowDown" || k === "ArrowRight") j = (i + 1) % n;
+        else if (k === "ArrowUp" || k === "ArrowLeft") j = (i + n - 1) % n;
+        else if (k === "Home") j = 0; else if (k === "End") j = n - 1;
+        else if (k === "Escape") { e.preventDefault(); e.stopPropagation(); show(false); btn.focus(); return; }
+        else return;
+        e.preventDefault(); radios[j].click();
+      });
+    });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) show(false); });
+    panel.addEventListener("focusout", function (e) { var to = e.relatedTarget; if (!panel.hidden && to && !panel.contains(to) && !btn.contains(to)) show(false); });
+  }
+
+  // ---------- decorative art: header crest + people banner (Atlas, Codex) / round portrait (Heraldic) ----------
+  var h = document.querySelector("header"), crest = document.createElement("span");
+  crest.className = "crest"; crest.setAttribute("aria-hidden", "true");
+  if (h) h.insertBefore(crest, h.firstChild);
+  var step = document.getElementById("step-origin"), bn = document.createElement("div");
+  bn.className = "pbanner"; bn.setAttribute("aria-hidden", "true");
+  bn.innerHTML = '<div class="pb-img"></div><div class="pb-cap"><span class="pb-k">A people of Eldranor</span><b class="pb-n"></b></div>';
+  if (step) step.insertBefore(bn, step.firstChild);
+  var ok = {}, last = "";
+  function load(u, cb) {   // only the chosen people's picture is ever requested; a missing file just turns the art off
+    if (u in ok) return cb(ok[u]);
+    var im = new Image();
+    im.onload = function () { ok[u] = true; cb(true); };
+    im.onerror = function () { ok[u] = false; cb(false); };
+    im.src = u;
+  }
+  function art(force) {
+    var p = (typeof S !== "undefined" && S && typeof S.people === "string") ? S.people : "";
+    if (!/^[a-z-]+$/.test(p)) p = "";
+    var o = document.querySelector("#people option:checked"), t = cur();
+    var key = t + "|" + p + "|" + (o ? o.textContent : "");
+    if (key === last && !force) return;
+    last = key;
+    if (p) d.setAttribute("data-people", p); else d.removeAttribute("data-people");
+    bn.querySelector(".pb-n").textContent = o ? o.textContent : "";
+    var img = bn.querySelector(".pb-img");
+    var hasArt = !!p && typeof PEOPLE_IMG !== "undefined" && Object.prototype.hasOwnProperty.call(PEOPLE_IMG, p);
+    if (!hasArt) { d.classList.add("noart"); d.classList.remove("has-pround"); d.style.removeProperty("--pround"); return; }
+    if (t === "classic") return;
+    if (t === "heraldic") {
+      var r = "assets/people/" + p + "-round.jpg";
+      load(r, function (good) {
+        if (last !== key) return;
+        if (good) { d.style.setProperty("--pround", 'url("' + r + '")'); d.classList.add("has-pround"); }
+        else { d.style.removeProperty("--pround"); d.classList.remove("has-pround"); }
+      });
+    } else {
+      var u = "assets/people/" + p + ".jpg";
+      load(u, function (good) {
+        if (last !== key) return;
+        img.style.backgroundImage = good ? 'url("' + u + '")' : "";
+        d.classList.toggle("noart", !good);
+      });
+    }
+  }
+  sync(); art(true);
+  var sb = document.getElementById("sumbar");
+  if (sb && window.MutationObserver) new MutationObserver(function () { art(false); }).observe(sb, {childList: true, subtree: true, characterData: true});
+  document.addEventListener("change", function () { setTimeout(function () { art(false); }, 0); });
+  // print always uses the Atlas fonts: fetch them once the page is idle, so a Classic/Heraldic print has them too
+  setTimeout(function () {
+    try { if (document.fonts && document.fonts.load) ["16px Bookinsanity", "bold 16px Bookinsanity", "italic 16px Bookinsanity", "bold 30px Nodesto"].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); } catch (e) {}
+  }, 1200);
 })();
 </script>
 </body>
